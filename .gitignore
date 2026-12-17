@@ -1,0 +1,11 @@
+# Entorno virtual
+.venv/
+venv/
+
+# Caché de Python
+__pycache__/
+*.pyc
+
+# Credenciales privadas
+.env
+.streamlit/secrets.toml
