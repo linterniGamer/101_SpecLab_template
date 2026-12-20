@@ -1,0 +1,34 @@
+Issue Type,Summary,Description
+Story,HU-01 - Registro con verificacion de edad y sesion persistente,"Caso de uso: CU-01
+
+Como usuario nuevo mayor de 13 anos, quiero crear una cuenta con usuario y contrasena y mantener la sesion abierta, para acceder a mis chats directamente cada vez que abro la aplicacion sin volver a iniciar sesion.
+
+Criterios de aceptación:
+- El sistema valida que el nombre de usuario no este en uso y que la contrasena cumpla con politicas de seguridad minimas.
+- El formulario solicita la confirmacion de tener 13 anos o mas, denegando el registro en caso negativo.
+- Una vez completado el registro y primer acceso, los accesos posteriores abren directamente la pantalla principal sin requerir reautenticacion."
+Story,HU-02 - Agregar amigos a chats grupales,"Caso de uso: CU-02
+
+Como administrador o miembro de un grupo, quiero invitar a mis amigos por nombre de usuario o compartiendo un enlace, para reunirlos de forma rapida en la conversacion.
+
+Criterios de aceptación:
+- Existe un buscador dentro del grupo que localiza usuarios existentes por su nombre exacto y permite agregarlos al instante.
+- El grupo cuenta con una opcion para generar y copiar un enlace de invitacion unico.
+- Cualquier usuario con cuenta que abra el enlace de invitacion es anadido automaticamente al chat grupal correspondiente."
+Story,HU-03 - Envio de contenido y reacciones en el chat,"Caso de uso: CU-03
+
+Como miembro de un grupo, quiero compartir fotos, videos, enlaces y reaccionar a mensajes, para interactuar de forma expresiva con mis amigos sin usar notas de voz.
+
+Criterios de aceptación:
+- El usuario puede adjuntar archivos de imagen o video desde la galeria del dispositivo movil.
+- Los enlaces URL enviados muestran una vista previa basica dentro de la conversacion.
+- Los participantes pueden anadir reacciones a cualquier mensaje publicado en el chat.
+- La interfaz no incluye botones, opciones ni funcionalidades para grabar notas de voz o iniciar videollamadas."
+Story,HU-04 - Personalizacion estetica y de temas,"Caso de uso: CU-04
+
+Como usuario de la aplicacion, quiero elegir temas prediseñados o crear los mios propios ajustando fondos y colores, para adaptar la apariencia visual de la aplicacion a mis gustos.
+
+Criterios de aceptación:
+- El usuario puede alternar entre temas predeterminados de la aplicacion.
+- Existe un editor que permite seleccionar colores principales y secundarios para guardar un tema personalizado.
+- El usuario puede elegir una imagen o color solido como fondo de pantalla de los chats grupales."

@@ -1,0 +1,347 @@
+{
+  "formato": "101_SpecLab",
+  "version": 1,
+  "mensajes": [
+    {
+      "rol": "assistant",
+      "contenido": "Soy SpecLab, tu asistente para definir productos de software. Cuéntame qué aplicación quieres crear.",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "Quiero desarrollar una aplicación de mensajería instantánea parecida a Discord y WhatsApp, pero más sencilla y orientada a pequeños grupos de amigos.\n",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Para entender mejor esa sencillez frente a Discord o WhatsApp, ¿la comunicación se basará en chats grupales directos (estilo WhatsApp) o quieres que dentro de cada grupo existan canales temáticos o salas de voz (estilo Discord)?",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "Chats grupales directos",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Además de mensajes de texto, ¿qué otros tipos de contenido o funciones consideras imprescindibles en los chats (por ejemplo: fotos, notas de voz o reacciones)?",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "Se puede incluir funcionalidad para añadir fotos, videos, reacciones, links, pero no añadir notas de voz o videollamadas en directo",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "¿Cómo se registrarán y conectarán los amigos: mediante número de teléfono (estilo WhatsApp) o mediante correo electrónico/nombre de usuario y enlaces de invitación (estilo Discord)?",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "Se registrarán mediante un usuario y contraseña. Dicho registro sólo se hará una vez (no debe el usuario registrarse cada vez que entra en la aplicación) y deberá ser mayor de 13 años.",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "¿Cómo se añadirán los amigos a los grupos: buscando a los usuarios por su nombre de usuario, compartiendo un enlace de invitación, o de ambas formas?",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "De ambas formas.",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "¿En qué plataformas estará disponible la aplicación (por ejemplo: móvil, web o escritorio)?",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "Estará disponible de forma inicial en iOS y Android, pensando en expandirla en el futuro a web y escritorio.",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Tenemos suficiente información clave para definir el producto. Ya puedes pulsar «Generar PRD» (o pedírmelo directamente por aquí) para crearlo.",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "Los usuarios pueden editar la aplicación de forma visual.",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "¿A qué te refieres exactamente con editar la aplicación de forma visual: a elegir entre temas predefinidos (modo claro/oscuro, colores), a personalizar fondos de pantalla de los chats, o a un nivel de personalización más avanzado?",
+      "fase": "producto"
+    },
+    {
+      "rol": "user",
+      "contenido": "La habilidad de poder elegir entre temas predefinidos o crear el suyo propio, personalizar fondos de pantalla y colores de la aplicación.",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Queda anotada esa personalización visual avanzada (temas predefinidos y personalizados, fondos de chat y paletas de colores). \n\nYa contamos con toda la información necesaria para definir el producto. Puedes pulsar «Generar PRD» (o pedírmelo directamente por aquí) para elaborarlo.",
+      "fase": "producto"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "He generado el PRD correctamente. Ahora podemos definir las tecnologías y restricciones técnicas del producto.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "user",
+      "contenido": "La aplicación no debe consumir muchos recursos del móvil, además de que si se encuentra en segundo plano alrededor de 2 minutos, la aplicación se cerrará o se quedará en segundo plano dependiendo de la configuración dada por el usuario.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Entendido, anotada la restricción de bajo consumo de recursos y la gestión configurable del cierre en segundo plano tras 2 minutos.\n\nTeniendo en cuenta que queréis lanzar en iOS y Android con previsión de saltar a web y escritorio, ¿tenéis preferencia por algún framework multiplataforma concreto (como Flutter o React Native) o el equipo ya cuenta con experiencia en alguna tecnología específica?",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "user",
+      "contenido": "De cara al futuro, si queremos un desarrollo multiplataforma, podríamos usar React Native.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Para la parte del backend y la mensajería en tiempo real, ¿tenéis preferencia por utilizar una plataforma gestionada tipo *Backend-as-a-Service* (como Supabase o Firebase) o preferís desarrollar un backend propio a medida (por ejemplo, con Node.js y WebSockets)?",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "user",
+      "contenido": "Node.js con WebSockets.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Para la base de datos y el almacenamiento de los archivos multimedia (fotos y vídeos), ¿tenéis alguna tecnología o servicio en mente (por ejemplo, PostgreSQL o MongoDB para los datos, y almacenamiento tipo S3 para los archivos), o estáis abiertos a recomendaciones?",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "user",
+      "contenido": "Podríamos usar MongoDB y para servicio de almacenamiento en la nube podríamos usar AWS S3.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Dado que la aplicación podrá cerrarse tras dos minutos en segundo plano para ahorrar recursos, las notificaciones *push* serán clave para recibir mensajes. ¿Tenéis previsto utilizar algún servicio concreto para gestionarlas (por ejemplo, Firebase Cloud Messaging / APNs)?",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "user",
+      "contenido": "Con FCM para iOS y Android.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Respecto al despliegue e infraestructura del backend (Node.js y MongoDB), ¿tenéis preferencia por algún proveedor o entorno específico (por ejemplo, desplegarlo también en AWS mediante contenedores/EC2, usar MongoDB Atlas, o preferís otra plataforma como Render o DigitalOcean)?",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "user",
+      "contenido": "En Render.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "Tenemos suficiente información técnica recopilada para definir la arquitectura y especificaciones del sistema (React Native para móvil, Node.js con WebSockets en Render, MongoDB, AWS S3 y FCM).\n\nYa puedes pulsar «Generar documento técnico» (o pedírmelo directamente por aquí) para elaborarlo.",
+      "fase": "tecnica"
+    },
+    {
+      "rol": "assistant",
+      "contenido": "He generado el documento técnico. Puedes consultarlo y descargarlo desde el panel de documentos.",
+      "fase": "tecnica"
+    }
+  ],
+  "fase": "tecnica",
+  "preferencias_tecnicas": [
+    "La aplicación no debe consumir muchos recursos del móvil, además de que si se encuentra en segundo plano alrededor de 2 minutos, la aplicación se cerrará o se quedará en segundo plano dependiendo de la configuración dada por el usuario.",
+    "De cara al futuro, si queremos un desarrollo multiplataforma, podríamos usar React Native.",
+    "Node.js con WebSockets.",
+    "Podríamos usar MongoDB y para servicio de almacenamiento en la nube podríamos usar AWS S3.",
+    "Con FCM para iOS y Android.",
+    "En Render."
+  ],
+  "prd": {
+    "introduccion": "Esta aplicacion es una plataforma de mensajeria instantanea ligera y sencilla disenada para pequenos grupos de amigos, disponible inicialmente para iOS y Android. El sistema se centra en chats grupales directos, facilitando compartir mensajes de texto, fotos, videos, enlaces y reacciones, excluyendo intencionalmente notas de voz y videollamadas para preservar la simplicidad. Ademas, ofrece un alto grado de personalizacion visual mediante temas predefinidos o personalizados, fondos de chat y paletas de colores.",
+    "objetivos": [
+      "Proveer una plataforma de mensajeria grupal directa, agil y sin distracciones para dispositivos moviles iOS y Android.",
+      "Facilitar la conexion entre amigos mediante registro unico por credenciales para mayores de 13 anos e incorporacion a grupos por nombre de usuario o enlaces compartidos.",
+      "Permitir una comunicacion enriquecida mediante fotos, videos, enlaces y reacciones a mensajes, manteniendo la aplicacion libre de notas de voz y llamadas en vivo.",
+      "Otorgar flexibilidad estetica a traves de la creacion y seleccion de temas visuales, seleccion de paletas de colores y personalizacion de fondos de pantalla de chats."
+    ],
+    "casos_uso": [
+      {
+        "identificador": "CU-01",
+        "nombre": "Registro e inicio de sesion persistente",
+        "actor": "Usuario no registrado o recurrente",
+        "descripcion": "El usuario crea una cuenta indicando nombre de usuario, contrasena y confirmando tener al menos 13 anos. Tras iniciar sesion, la sesion se mantiene activa en el dispositivo."
+      },
+      {
+        "identificador": "CU-02",
+        "nombre": "Gestion e incorporacion a grupos",
+        "actor": "Usuario registrado",
+        "descripcion": "Un usuario crea un chat grupal e incorpora a otros miembros buscandolos directamente por su nombre de usuario o compartiendo un enlace de invitacion."
+      },
+      {
+        "identificador": "CU-03",
+        "nombre": "Intercambio de mensajes multimedia y reacciones",
+        "actor": "Miembro de un grupo",
+        "descripcion": "Los miembros del grupo envian y reciben mensajes de texto, fotos, videos y enlaces, ademas de interactuar anadiendo reacciones a los mensajes existentes."
+      },
+      {
+        "identificador": "CU-04",
+        "nombre": "Personalizacion visual de la interfaz",
+        "actor": "Usuario registrado",
+        "descripcion": "El usuario aplica temas predefinidos, crea temas personalizados, modifica los colores globales de la interfaz y configura fondos de pantalla especificos para sus chats."
+      }
+    ],
+    "historias_usuario": [
+      {
+        "identificador": "HU-01",
+        "titulo": "Registro con verificacion de edad y sesion persistente",
+        "caso_uso_asociado": "CU-01",
+        "enunciado": "Como usuario nuevo mayor de 13 anos, quiero crear una cuenta con usuario y contrasena y mantener la sesion abierta, para acceder a mis chats directamente cada vez que abro la aplicacion sin volver a iniciar sesion.",
+        "criterios_aceptacion": [
+          "El sistema valida que el nombre de usuario no este en uso y que la contrasena cumpla con politicas de seguridad minimas.",
+          "El formulario solicita la confirmacion de tener 13 anos o mas, denegando el registro en caso negativo.",
+          "Una vez completado el registro y primer acceso, los accesos posteriores abren directamente la pantalla principal sin requerir reautenticacion."
+        ]
+      },
+      {
+        "identificador": "HU-02",
+        "titulo": "Agregar amigos a chats grupales",
+        "caso_uso_asociado": "CU-02",
+        "enunciado": "Como administrador o miembro de un grupo, quiero invitar a mis amigos por nombre de usuario o compartiendo un enlace, para reunirlos de forma rapida en la conversacion.",
+        "criterios_aceptacion": [
+          "Existe un buscador dentro del grupo que localiza usuarios existentes por su nombre exacto y permite agregarlos al instante.",
+          "El grupo cuenta con una opcion para generar y copiar un enlace de invitacion unico.",
+          "Cualquier usuario con cuenta que abra el enlace de invitacion es anadido automaticamente al chat grupal correspondiente."
+        ]
+      },
+      {
+        "identificador": "HU-03",
+        "titulo": "Envio de contenido y reacciones en el chat",
+        "caso_uso_asociado": "CU-03",
+        "enunciado": "Como miembro de un grupo, quiero compartir fotos, videos, enlaces y reaccionar a mensajes, para interactuar de forma expresiva con mis amigos sin usar notas de voz.",
+        "criterios_aceptacion": [
+          "El usuario puede adjuntar archivos de imagen o video desde la galeria del dispositivo movil.",
+          "Los enlaces URL enviados muestran una vista previa basica dentro de la conversacion.",
+          "Los participantes pueden anadir reacciones a cualquier mensaje publicado en el chat.",
+          "La interfaz no incluye botones, opciones ni funcionalidades para grabar notas de voz o iniciar videollamadas."
+        ]
+      },
+      {
+        "identificador": "HU-04",
+        "titulo": "Personalizacion estetica y de temas",
+        "caso_uso_asociado": "CU-04",
+        "enunciado": "Como usuario de la aplicacion, quiero elegir temas prediseñados o crear los mios propios ajustando fondos y colores, para adaptar la apariencia visual de la aplicacion a mis gustos.",
+        "criterios_aceptacion": [
+          "El usuario puede alternar entre temas predeterminados de la aplicacion.",
+          "Existe un editor que permite seleccionar colores principales y secundarios para guardar un tema personalizado.",
+          "El usuario puede elegir una imagen o color solido como fondo de pantalla de los chats grupales."
+        ]
+      }
+    ]
+  },
+  "documento_tecnico": {
+    "contexto_restricciones": "Plataforma de mensajería instantánea ligera para iOS y Android orientada a grupos reducidos, con intercambio de texto, multimedia (fotos, videos), enlaces con previsualización y reacciones, descartando explícitamente notas de voz y videollamadas. La aplicación móvil debe mantener un bajo consumo de recursos de batería y memoria, implementando una política configurable por el usuario para cerrar o mantener la app en segundo plano tras aproximadamente 2 minutos de inactividad. El backend se orienta a una arquitectura asíncrona coordinada, con necesidad de garantizar tiempos de respuesta ágiles, persistencia segura y entrega de notificaciones en tiempo real.",
+    "tecnologias": [
+      {
+        "nombre": "Node.js",
+        "funcion": "Entorno de ejecución de backend para la lógica de servidor y coordinación de red.",
+        "justificacion": "Permite gestionar operaciones de entrada y salida no bloqueantes mediante su bucle de eventos, siendo óptimo para la coordinación de servicios asíncronos y conexiones concurrentes según la ficha técnica de Node.js.",
+        "estado": "Confirmada"
+      },
+      {
+        "nombre": "Express",
+        "funcion": "Framework web para estructuración de endpoints API REST y gestión de middleware de autenticación y validación.",
+        "justificacion": "Aporta una estructura flexible para organizar rutas, separar reglas de negocio del transporte HTTP y validar entradas de usuario antes del procesamiento, conforme al documento técnico de Express.",
+        "estado": "Recomendada"
+      },
+      {
+        "nombre": "Redis",
+        "funcion": "Gestión de estado temporal, caché de sesiones y distribución ligera de eventos internos mediante Pub/Sub.",
+        "justificacion": "Permite acceso rápido a datos temporales en memoria y desacoplamiento en la distribución de eventos entre instancias sin penalizar el almacenamiento principal, de acuerdo con la ficha de Redis.",
+        "estado": "Recomendada"
+      },
+      {
+        "nombre": "React Native",
+        "funcion": "Desarrollo de la interfaz de usuario móvil multiplataforma para iOS y Android.",
+        "justificacion": "Propuesta por el cliente para soporte móvil compartido. El corpus documenta React para gestión de estado y componentes interactivos puros, pero la implementación nativa móvil requiere verificación externa fuera del corpus.",
+        "estado": "Propuesta"
+      },
+      {
+        "nombre": "WebSockets / FCM / MongoDB / AWS S3 / Render",
+        "funcion": "Comunicación bidireccional en tiempo real, notificaciones push móviles, base de datos de documentos, almacenamiento de objetos multimedia y plataforma de despliegue en la nube.",
+        "justificacion": "Mencionadas como preferencias por el usuario para el transporte de mensajes, avisos push, persistencia de chats/usuarios, almacenamiento de adjuntos y alojamiento, pero carecen de documentación de referencia en el corpus técnico disponible.",
+        "estado": "Pendiente de validación"
+      }
+    ],
+    "organizacion_integracion": "La solución se articula separando la interfaz móvil cliente del backend de servicios. Node.js y Express asumen la exposición de contratos de API estructurados para registro, autenticación persistente y gestión de grupos, mientras que la coordinación de eventos efímeros y sincronización puede apoyarse en Redis para pub/sub o caché temporal. Las transacciones multimedia y la persistencia de mensajes deben integrarse mediante adaptadores desacoplados, estableciendo tiempos límite de espera (timeouts), validación estricta de esquemas en servidor y manejo explícito de errores e idempotencia en reintentos, conforme a las buenas prácticas de integración arquitectónica.",
+    "reglas_desarrollo": [
+      "Separar rigurosamente la lógica de negocio del transporte de red y de los controladores de interfaz.",
+      "Validar exhaustivamente en el servidor todos los datos de entrada, tamaños de carga y permisos de acceso, independientemente de las comprobaciones hechas en el cliente.",
+      "Mantener el renderizado de interfaz libre de efectos secundarios y gestionar el estado local sin duplicar referencias válidas.",
+      "Establecer manejo explícito de errores asíncronos, límites de tiempo de espera y un proceso de apagado ordenado de conexiones.",
+      "Evitar bloquear el bucle de eventos de Node.js delegando o limitando tareas de cómputo intensivo o procesamiento de archivos pesados.",
+      "No almacenar secretos, credenciales de infraestructura o claves privadas en el código cliente ni exponerlos en respuestas públicas.",
+      "Adoptar criterios de accesibilidad verificables (siguiendo WCAG) que aseguren etiquetado claro, contrastes visuales adecuados en la personalización de temas y navegación accesible."
+    ],
+    "fuentes": [
+      {
+        "fuente": "02_backend/nodejs.md",
+        "uso": "Fundamentación del entorno de ejecución, gestión asíncrona mediante bucle de eventos y criterios de concurrencia."
+      },
+      {
+        "fuente": "02_backend/express.md",
+        "uso": "Directrices de enrutamiento, arquitectura de middleware, separación de lógica y buenas prácticas de seguridad para APIs."
+      },
+      {
+        "fuente": "09_calidad_y_operacion/redis.md",
+        "uso": "Uso de almacenamiento en memoria para estado compartido, sesiones, soporte de Pub/Sub y políticas de expulsión y durabilidad."
+      },
+      {
+        "fuente": "03_frontend/react.md",
+        "uso": "Principios de componentes, pureza en el renderizado, reglas de hooks y separación de interfaz respecto a lógica de negocio."
+      },
+      {
+        "fuente": "10_seleccion_e_integracion/requisitos_no_funcionales_y_decisiones_tecnicas.md",
+        "uso": "Marco para definición de requisitos no funcionales, criterios de calidad verificables y registro de decisiones de arquitectura (ADR)."
+      },
+      {
+        "fuente": "10_seleccion_e_integracion/combinaciones_tecnologicas_y_criterios_de_integracion.md",
+        "uso": "Pautas de desacoplamiento, trazabilidad, contratos de integración, idempotencia y delimitación de dependencias operativas."
+      },
+      {
+        "fuente": "01_lenguajes_y_fundamentos_web/accesibilidad_web.md",
+        "uso": "Criterios de accesibilidad WCAG 2.2 para interacción, formularios y presentación adaptable de contenido dinámico."
+      }
+    ],
+    "decisiones_pendientes": [
+      "Validación y especificación técnica de la biblioteca o motor de WebSockets para Node.js, ya que no está contemplado en el corpus.",
+      "Evaluación y definición de la base de datos documental (MongoDB) y servicio de almacenamiento de objetos (AWS S3), ausentes en la documentación técnica provista.",
+      "Definición de la biblioteca y configuración del cliente multiplataforma React Native para la gestión de ciclo de vida en segundo plano (cierre a los 2 minutos) en iOS y Android.",
+      "Selección y configuración del proveedor de notificaciones push (FCM) y de la plataforma de alojamiento (Render), que no cuentan con fichas de referencia en el corpus.",
+      "Concreción de métricas e indicadores de rendimiento cuantificables (latencia de entrega de mensajes, tiempo máximo de subida multimedia y umbrales de consumo de memoria)."
+    ]
+  },
+  "fuentes_recuperadas": [
+    "10_seleccion_e_integracion/requisitos_no_funcionales_y_decisiones_tecnicas.md",
+    "09_calidad_y_operacion/redis.md",
+    "03_frontend/react.md",
+    "05_busqueda_y_recuperacion/chromadb.md",
+    "02_backend/nodejs.md",
+    "10_seleccion_e_integracion/combinaciones_tecnologicas_y_criterios_de_integracion.md",
+    "03_frontend/nextjs.md",
+    "01_lenguajes_y_fundamentos_web/accesibilidad_web.md",
+    "02_backend/express.md"
+  ],
+  "documento_tecnico_pendiente": false,
+  "prd_pendiente": false
+}
