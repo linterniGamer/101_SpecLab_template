@@ -4,11 +4,12 @@ import streamlit as st
 from langchain_core.messages import HumanMessage, AIMessage
 from langchain_google_genai import ChatGoogleGenerativeAI
 
-from config import MODELOS, TEMPERATURE, SEARCH_K
+from config import MODELOS, TEMPERATURE, SEARCH_K, CHROMA_DB_PATH
 from cadenas import responder_conversacion, generar_prd, generar_documento_tecnico
 from exportadores import prd_a_markdown, documento_tecnico_a_markdown, historias_a_csv
 from rag import recuperar_documentos
 from esquemas import PRD, DocumentoTecnico
+from sesiones import guardar_sesion, recuperar_sesion, importar_prd
 
 
 def aplicar_estilos():
@@ -177,6 +178,59 @@ k = st.sidebar.number_input(
 st.sidebar.divider()
 
 
+# GUARDADO Y RECUPERACIÓN DE SESIONES
+
+with st.sidebar.expander("Guardar y recuperar"):
+    st.caption("Guarda tu trabajo o recupera un PRD sin volver a consultar el modelo.")
+
+    try:
+        json_sesion = guardar_sesion(st.session_state)
+        st.download_button(
+            label="Guardar sesión (JSON)",
+            data=json_sesion,
+            file_name="sesion_speclab.json",
+            mime="application/json",
+            key="descargar_sesion"
+        )
+    except ValueError:
+        st.warning("No se ha podido guardar el estado de la sesión.")
+
+    tipo_importacion = st.radio(
+        "Importar",
+        ["Sesión completa (JSON)", "PRD (Markdown)"],
+        key="tipo_importacion"
+    )
+    es_sesion = tipo_importacion == "Sesión completa (JSON)"
+    archivo_importado = st.file_uploader(
+        "Selecciona el archivo",
+        type=["json"] if es_sesion else ["md"],
+        key="archivo_sesion" if es_sesion else "archivo_prd"
+    )
+    st.caption("La importación sustituye el trabajo actual. La API Key no se incluye en el archivo.")
+
+    if st.button(
+        "Recuperar sesión" if es_sesion else "Importar PRD",
+        disabled=archivo_importado is None,
+        key="confirmar_importacion"
+    ):
+        try:
+            datos = archivo_importado.getvalue()
+            nuevo_estado = recuperar_sesion(datos) if es_sesion else importar_prd(datos)
+
+            # Solo se modifica el estado después de validar el archivo completo.
+            # No se modifican los widgets de configuración ni la API Key.
+            st.session_state.update(nuevo_estado)
+            st.session_state.mensaje_exito = (
+                "Sesión recuperada correctamente."
+                if es_sesion else "PRD importado correctamente. Puedes continuar con la fase técnica."
+            )
+            st.rerun()
+        except ValueError as error:
+            st.error(str(error))
+
+st.sidebar.divider()
+
+
 # CONTROL DE LAS FASES
 
 if st.sidebar.button("Revisar requisitos del producto"):
@@ -334,10 +388,20 @@ with columna_chat:
     # GENERACIÓN DEL DOCUMENTO TÉCNICO
 
     if st.session_state.fase == "tecnica":
+        # ChromaDB persistente debe incluirse en el repositorio del despliegue.
+        # Avisamos antes de iniciar una operación que no puede completarse.
+        base_disponible = (CHROMA_DB_PATH / "chroma.sqlite3").is_file()
+        if not base_disponible:
+            st.warning(
+                "No se encuentra la base vectorial (chroma_db). "
+                "Ejecuta indexador.py en local y sube la carpeta completa a GitHub."
+            )
+
         if st.button(
             "Generar documento técnico",
             type="primary",
-            disabled=llm is None or st.session_state.prd is None or st.session_state.prd_pendiente
+            disabled=(llm is None or st.session_state.prd is None
+                      or st.session_state.prd_pendiente or not base_disponible)
         ):
             limpiar_notificaciones()
 
