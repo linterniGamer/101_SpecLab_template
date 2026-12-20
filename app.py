@@ -199,7 +199,6 @@ st.sidebar.button("Nueva sesión", on_click=reiniciar_sesion)
 
 
 # CONFIGURACIÓN DEL MODELO
-
 llm = None
 
 if api_key:
